@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>עיצוב עוגה — אושרת קונדיטוריה</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/designer.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">אושרת <span>🎂</span> קונדיטוריה</a>
+      <nav class="nav">
+        <a href="index.html">בית</a>
+        <a href="gallery.html">גלריה</a>
+        <a href="designer.html" class="active">עיצוב עוגה</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="designer-layout">
+    <section class="chat-pane">
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-actions">
+        <button class="btn btn-secondary btn-small" id="btn-generate" disabled>🖼️ צרו הדמיה</button>
+        <button class="btn btn-secondary btn-small" id="btn-price" disabled>💰 קבלו מחיר</button>
+        <button class="btn btn-primary btn-small" id="btn-order" disabled>📦 המשיכו להזמנה</button>
+        <button class="btn btn-secondary btn-small" id="btn-new">🔄 עיצוב חדש</button>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="תארו את העוגה שאתם חולמים עליה…" maxlength="2000" />
+        <button class="btn btn-primary" id="btn-send">שליחה</button>
+      </div>
+    </section>
+
+    <aside class="spec-pane">
+      <h2>העוגה שלך</h2>
+      <ul class="spec-list" id="spec-list"></ul>
+      <div class="price-box" id="price-box" hidden>
+        <div class="amount" id="price-amount"></div>
+        <div class="note">מחיר סופי</div>
+      </div>
+      <div class="versions" id="versions-section" hidden>
+        <h3>גרסאות</h3>
+        <div class="version-strip" id="version-strip"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/designer.js"></script>
+</body>
+</html>

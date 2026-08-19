@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הזמנות — ניהול אושרת</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="orders.html" class="logo">אושרת <span>🎂</span> ניהול</a>
+      <nav class="nav">
+        <a href="orders.html" class="active">הזמנות</a>
+        <a href="#" id="logout-link">יציאה</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-wrap">
+    <h2 style="color:var(--pink-dark);">הזמנות</h2>
+    <div class="filters" id="status-filters">
+      <button data-status="" class="active">הכל</button>
+      <button data-status="PENDING_APPROVAL">ממתינות</button>
+      <button data-status="APPROVED">אושרו</button>
+      <button data-status="REJECTED">נדחו</button>
+    </div>
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>תמונה</th><th>לקוח</th><th>תאריך אירוע</th><th>מחיר</th><th>סטטוס</th><th>נוצרה</th>
+        </tr>
+      </thead>
+      <tbody id="orders-body"></tbody>
+    </table>
+    <div class="error-message" id="orders-error"></div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>adminInitOrders();</script>
+</body>
+</html>

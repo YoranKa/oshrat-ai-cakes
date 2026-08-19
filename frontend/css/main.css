@@ -1,0 +1,143 @@
+/* Oshrat Cakes — shared styles (Hebrew RTL first) */
+:root {
+  --pink: #e91e63;
+  --pink-dark: #c2185b;
+  --pink-light: #fce4ec;
+  --cream: #fff8f0;
+  --gold: #c9a227;
+  --text: #3a2e39;
+  --text-light: #7a6b78;
+  --white: #ffffff;
+  --radius: 14px;
+  --shadow: 0 4px 18px rgba(58, 46, 57, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", "Heebo", Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: var(--pink); text-decoration: none; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-header {
+  background: var(--white);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.logo { font-size: 1.4rem; font-weight: 700; color: var(--pink-dark); }
+.logo span { color: var(--gold); }
+.nav a { margin-inline-start: 22px; font-weight: 500; color: var(--text); }
+.nav a:hover, .nav a.active { color: var(--pink); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--pink); color: var(--white); }
+.btn-secondary { background: var(--white); color: var(--pink); border: 2px solid var(--pink); }
+.btn-small { padding: 7px 16px; font-size: 0.85rem; }
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 90px 20px 70px;
+  background: linear-gradient(180deg, var(--pink-light), var(--cream));
+}
+.hero h1 { font-size: 2.6rem; color: var(--pink-dark); margin-bottom: 14px; }
+.hero p { font-size: 1.2rem; color: var(--text-light); max-width: 620px; margin: 0 auto 30px; }
+
+/* Sections */
+.section { padding: 60px 0; }
+.section h2 { text-align: center; font-size: 1.9rem; color: var(--pink-dark); margin-bottom: 34px; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+.step {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.step .emoji { font-size: 2.2rem; display: block; margin-bottom: 12px; }
+.step h3 { margin-bottom: 8px; color: var(--pink-dark); }
+.step p { color: var(--text-light); font-size: 0.95rem; }
+
+/* Gallery grid */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; }
+.cake-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.cake-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.cake-card .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.cake-card h3 { color: var(--pink-dark); }
+.cake-card p { color: var(--text-light); font-size: 0.92rem; flex: 1; }
+
+/* Forms */
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 6px; }
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #e3d5df;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--white);
+}
+.form-group input:focus, .form-group textarea:focus { outline: 2px solid var(--pink-light); border-color: var(--pink); }
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.error-message { color: #c62828; font-weight: 600; margin-top: 10px; min-height: 1.4em; }
+
+/* Footer */
+.site-footer {
+  background: var(--white);
+  border-top: 1px solid #f0e2ec;
+  padding: 26px 0;
+  text-align: center;
+  color: var(--text-light);
+  margin-top: 60px;
+}
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.9rem; }
+  .nav a { margin-inline-start: 12px; font-size: 0.9rem; }
+}

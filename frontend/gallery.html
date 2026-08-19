@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>גלריית עוגות — אושרת קונדיטוריה</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">אושרת <span>🎂</span> קונדיטוריה</a>
+      <nav class="nav">
+        <a href="index.html">בית</a>
+        <a href="gallery.html" class="active">גלריה</a>
+        <a href="designer.html">עיצוב עוגה</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2>גלריית העוגות שלנו</h2>
+      <div class="gallery-grid" id="gallery-full"></div>
+      <p style="text-align:center; margin-top:32px;">
+        <a href="designer.html" class="btn btn-primary">🎨 עצבו עוגה משלכם</a>
+      </p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">אושרת קונדיטוריה © 2026 — עוגות בהזמנה אישית</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/gallery.js"></script>
+  <script>renderGallery('gallery-full');</script>
+</body>
+</html>

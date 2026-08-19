@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>פרטי הזמנה — ניהול אושרת</title>
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link rel="stylesheet" href="../css/designer.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="orders.html" class="logo">אושרת <span>🎂</span> ניהול</a>
+      <nav class="nav">
+        <a href="orders.html">הזמנות</a>
+        <a href="#" id="logout-link">יציאה</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-wrap">
+    <h2 style="color:var(--pink-dark);" id="order-title">פרטי הזמנה</h2>
+
+    <div class="details-grid" style="margin-top:20px;">
+      <div>
+        <img class="final" id="final-image" alt="עוגה" hidden />
+        <div class="detail-section">
+          <h3>לקוח</h3>
+          <div id="customer-info"></div>
+        </div>
+        <div class="detail-section">
+          <h3>תמחור</h3>
+          <div id="pricing-info"></div>
+        </div>
+        <div class="detail-section">
+          <h3>גרסאות</h3>
+          <div class="version-grid" id="versions-grid"></div>
+        </div>
+        <div class="actions-row" id="actions-row">
+          <button class="btn btn-primary" id="btn-approve">✅ אישור</button>
+          <button class="btn btn-secondary" id="btn-reject">❌ דחייה</button>
+          <textarea id="admin-note" placeholder="הערה ללקוח (בדחייה)"></textarea>
+        </div>
+        <div class="error-message" id="details-error"></div>
+      </div>
+
+      <div>
+        <div class="detail-section">
+          <h3>מפרט העוגה</h3>
+          <div id="spec-info"></div>
+        </div>
+        <div class="detail-section">
+          <h3>שיחה עם ה-AI</h3>
+          <div class="conversation-log" id="conversation-log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>adminInitOrderDetails();</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אושרת קונדיטוריה — עיצוב עוגות עם AI</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">אושרת <span>🎂</span> קונדיטוריה</a>
+      <nav class="nav">
+        <a href="index.html" class="active">בית</a>
+        <a href="gallery.html">גלריה</a>
+        <a href="designer.html">עיצוב עוגה</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>העוגה המושלמת שלך מתחילה בשיחה</h1>
+    <p>מעצבים את עוגת החלומות שלכם בעזרת בינה מלאכותית — מתארים, רואים הדמיה, משנים, ומזמינים. אושרת אופה.</p>
+    <a href="designer.html" class="btn btn-primary">🎨 עצבו את העוגה שלכם</a>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>איך זה עובד?</h2>
+      <div class="steps">
+        <div class="step"><span class="emoji">💬</span><h3>מתארים</h3><p>מספרים בצ'אט על האירוע, הטעמים והעיצוב שאתם חולמים עליו.</p></div>
+        <div class="step"><span class="emoji">🖼️</span><h3>רואים</h3><p>מקבלים הדמיה פוטוריאליסטית של העוגה תוך שניות.</p></div>
+        <div class="step"><span class="emoji">✏️</span><h3>משנים</h3><p>מבקשים שינויים בצ'אט עד שהעוגה מושלמת — כל גרסה נשמרת.</p></div>
+        <div class="step"><span class="emoji">📦</span><h3>מזמינים</h3><p>מקבלים מחיר סופי, שולחים הזמנה, ואושרת מאשרת במייל.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>הצצה לגלריה</h2>
+      <div class="gallery-grid" id="gallery-preview"></div>
+      <p style="text-align:center; margin-top:28px;">
+        <a href="gallery.html" class="btn btn-secondary">לכל הגלריה</a>
+        <a href="designer.html" class="btn btn-primary">התחילו לעצב עכשיו</a>
+      </p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">אושרת קונדיטוריה © 2026 — עוגות בהזמנה אישית</div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/gallery.js"></script>
+  <script>renderGallery('gallery-preview', 3);</script>
+</body>
+</html>

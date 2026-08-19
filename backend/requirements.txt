@@ -1,0 +1,9 @@
+Flask
+flask-cors
+gunicorn
+openai
+supabase
+python-dotenv
+pydantic[email]
+sendgrid
+itsdangerous
