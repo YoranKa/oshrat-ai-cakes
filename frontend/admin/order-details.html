@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
   <title>פרטי הזמנה — ניהול אושרת</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/main.css" />
-  <link rel="stylesheet" href="../css/admin.css" />
   <link rel="stylesheet" href="../css/designer.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
 </head>
 <body>
   <header class="site-header">
@@ -19,30 +23,37 @@
     </div>
   </header>
 
-  <div class="admin-wrap">
-    <h2 style="color:var(--pink-dark);" id="order-title">פרטי הזמנה</h2>
+  <main class="admin-wrap">
+    <h2 id="order-title">פרטי הזמנה</h2>
 
     <div class="details-grid" style="margin-top:20px;">
       <div>
-        <img class="final" id="final-image" alt="עוגה" hidden />
+        <img class="final" id="final-image" alt="הדמיית העוגה שהוזמנה" hidden />
+
         <div class="detail-section">
           <h3>לקוח</h3>
           <div id="customer-info"></div>
         </div>
+
         <div class="detail-section">
           <h3>תמחור</h3>
           <div id="pricing-info"></div>
         </div>
+
         <div class="detail-section">
           <h3>גרסאות</h3>
           <div class="version-grid" id="versions-grid"></div>
         </div>
-        <div class="actions-row" id="actions-row">
-          <button class="btn btn-primary" id="btn-approve">✅ אישור</button>
-          <button class="btn btn-secondary" id="btn-reject">❌ דחייה</button>
-          <textarea id="admin-note" placeholder="הערה ללקוח (בדחייה)"></textarea>
+
+        <div class="detail-section">
+          <h3>החלטה</h3>
+          <div class="actions-row" id="actions-row">
+            <button class="btn btn-primary" id="btn-approve">✅ אישור</button>
+            <button class="btn btn-secondary" id="btn-reject">❌ דחייה</button>
+            <textarea id="admin-note" placeholder="הערה ללקוח (בדחייה)"></textarea>
+          </div>
+          <div class="error-message" id="details-error" role="alert"></div>
         </div>
-        <div class="error-message" id="details-error"></div>
       </div>
 
       <div>
@@ -50,13 +61,18 @@
           <h3>מפרט העוגה</h3>
           <div id="spec-info"></div>
         </div>
+
         <div class="detail-section">
           <h3>שיחה עם ה-AI</h3>
           <div class="conversation-log" id="conversation-log"></div>
         </div>
       </div>
     </div>
-  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">אושרת קונדיטוריה © 2026 — אזור ניהול</div>
+  </footer>
 
   <script src="../js/api.js"></script>
   <script src="../js/admin.js"></script>

@@ -1,22 +1,32 @@
-/* Designer screen — two-pane chat + live cake specification */
+/* ==========================================================================
+   Designer screen — two-pane chat + live cake specification
+   Chat pane on the RIGHT (reading start in RTL), spec sidebar on the LEFT.
+   ========================================================================== */
+
 .designer-layout {
   display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 22px;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  width: 100%;
   max-width: 1100px;
   margin: 24px auto;
   padding: 0 20px;
   height: calc(100vh - 130px);
+  min-height: 520px;
 }
 
-/* Chat pane */
+/* ==========================================================================
+   Chat pane
+   ========================================================================== */
 .chat-pane {
   background: var(--white);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  min-width: 0;
 }
 
 .chat-messages {
@@ -26,97 +36,270 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  scroll-behavior: smooth;
 }
 
-.msg { max-width: 82%; padding: 12px 16px; border-radius: 16px; font-size: 0.97rem; }
-.msg.user { align-self: flex-start; background: var(--pink); color: var(--white); border-bottom-right-radius: 4px; }
-.msg.ai { align-self: flex-end; background: var(--pink-light); color: var(--text); border-bottom-left-radius: 4px; }
-.msg.image { align-self: center; max-width: 92%; padding: 8px; background: var(--white); box-shadow: var(--shadow); }
-.msg.image img { width: 100%; max-width: 420px; border-radius: 10px; display: block; }
-.msg.image .version-tag { text-align: center; font-size: 0.8rem; color: var(--text-light); margin-top: 6px; }
+/* Message bubbles — AI on the right with an avatar, customer on the left */
+.msg {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 0.97rem;
+  line-height: 1.6;
+  animation: msg-in 200ms ease-out;
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.msg.ai {
+  align-self: flex-start;          /* RTL: right edge */
+  position: relative;
+  background: var(--white);
+  border: 1.5px solid var(--hairline);
+  color: var(--text);
+  border-start-end-radius: 4px;
+  margin-inline-start: 40px;
+  box-shadow: 0 2px 8px rgba(58, 46, 57, 0.05);
+}
+/* Rose avatar disc hugging the start (right) edge */
+.msg.ai::before {
+  content: "🎂";
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-start: -40px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pink-light);
+  border: 1.5px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.msg.user {
+  align-self: flex-end;            /* RTL: left edge */
+  background: var(--pink-light);
+  color: var(--text);
+  border-start-start-radius: 4px;
+}
+
+.msg.image {
+  align-self: center;
+  max-width: 92%;
+  padding: 8px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow);
+}
+.msg.image::before { content: none; }
+.msg.image img {
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+.msg.image .version-tag {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 6px;
+}
 
 .french-chip {
   display: block;
-  margin-top: 8px;
-  font-size: 0.82rem;
-  background: var(--white);
-  border-radius: 999px;
-  padding: 3px 12px;
   width: fit-content;
+  margin-top: 10px;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(201, 162, 39, 0.45);
+  background: rgba(201, 162, 39, 0.07);
+  font-size: 0.82rem;
   color: var(--pink-dark);
 }
 
-.typing { align-self: flex-end; color: var(--text-light); font-size: 0.9rem; padding: 6px 16px; }
-
-.chat-input-row {
-  display: flex;
-  gap: 10px;
-  padding: 14px;
-  border-top: 1px solid #f4e3ee;
+/* Typing indicator — label plus three pulsing rose dots */
+.typing {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-light);
+  color: var(--text-light);
+  font-size: 0.88rem;
 }
-.chat-input-row input {
-  flex: 1;
-  padding: 12px 16px;
-  border: 1.5px solid #e3d5df;
-  border-radius: 999px;
-  font-size: 1rem;
-  font-family: inherit;
+.typing::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pink);
+  /* RTL: the dots sit to the left of the label, so the trail runs leftward */
+  box-shadow: -12px 0 0 var(--pink), -24px 0 0 var(--pink);
+  margin-inline-end: 26px;
+  animation: typing-pulse 1.2s ease-in-out infinite;
 }
-.chat-input-row input:focus { outline: 2px solid var(--pink-light); border-color: var(--pink); }
+@keyframes typing-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
 
+/* Action toolbar above the input */
 .chat-actions {
   display: flex;
   gap: 8px;
-  padding: 0 14px 14px;
+  padding: 12px 14px 0;
   flex-wrap: wrap;
+  border-top: 1px solid var(--hairline);
 }
 
-/* Spec pane */
+/* Input row */
+.chat-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px 14px;
+}
+.chat-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px;
+  border: 1.5px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.chat-input-row input:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px var(--pink-light);
+}
+
+/* ==========================================================================
+   Spec sidebar
+   ========================================================================== */
 .spec-pane {
   background: var(--white);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 20px;
   overflow-y: auto;
+  min-width: 0;
 }
-.spec-pane h2 { color: var(--pink-dark); font-size: 1.2rem; margin-bottom: 14px; text-align: center; }
+.spec-pane h2 {
+  color: var(--pink-dark);
+  font-size: 1.19rem;
+  margin-bottom: 14px;
+  text-align: center;
+}
 
 .spec-list { list-style: none; }
 .spec-list li {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   padding: 8px 4px;
-  border-bottom: 1px dashed #f0dcea;
+  border-bottom: 1px dashed var(--hairline-soft);
   font-size: 0.92rem;
 }
-.spec-list .label { color: var(--text-light); }
-.spec-list .value { font-weight: 600; max-width: 60%; text-align: left; }
-.spec-list .value.empty { color: #cbb8c6; font-weight: 400; }
+.spec-list .label { color: var(--text-light); flex-shrink: 0; }
+.spec-list .value {
+  font-weight: 600;
+  max-width: 62%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.spec-list .value.empty { color: var(--text-faint); font-weight: 400; }
 
+/* Price card */
 .price-box {
-  margin-top: 16px;
+  margin-top: 18px;
   text-align: center;
   background: var(--pink-light);
-  border-radius: 12px;
-  padding: 14px;
+  border-radius: var(--radius);
+  padding: 16px;
 }
-.price-box .amount { font-size: 1.7rem; font-weight: 700; color: var(--pink-dark); }
-.price-box .note { font-size: 0.8rem; color: var(--text-light); }
+.price-box .amount {
+  font-family: var(--font-headline);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--pink-dark);
+  line-height: 1.2;
+}
+.price-box .note { font-size: 0.82rem; color: var(--text-light); }
+.price-box .vat { font-size: 0.75rem; color: var(--gold); margin-top: 4px; }
 
 /* Versions strip */
-.versions { margin-top: 16px; }
-.versions h3 { font-size: 0.95rem; color: var(--pink-dark); margin-bottom: 8px; }
-.version-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+.versions { margin-top: 18px; }
+.versions h3 {
+  font-size: 0.95rem;
+  color: var(--pink-dark);
+  margin-bottom: 10px;
+}
+.version-strip { display: flex; gap: 10px; flex-wrap: wrap; }
 .version-item { text-align: center; cursor: pointer; }
 .version-item img {
-  width: 64px; height: 64px; object-fit: cover;
-  border-radius: 8px; border: 2px solid transparent;
+  width: 66px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  transition: border-color var(--ease), transform var(--ease);
+  display: block;
 }
+.version-item:hover img { transform: translateY(-2px); border-color: var(--hairline); }
 .version-item.selected img { border-color: var(--pink); }
-.version-item .v-label { font-size: 0.75rem; color: var(--text-light); }
+.version-item .v-label {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+.version-item.selected .v-label { color: var(--pink-dark); font-weight: 600; }
 
-@media (max-width: 860px) {
-  .designer-layout { grid-template-columns: 1fr; height: auto; }
-  .chat-pane { height: 65vh; }
-  .spec-pane { order: 2; }
+/* Skeleton shimmer for pending renders */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--pink-light);
+  border-radius: var(--radius);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* ==========================================================================
+   Responsive — sidebar stacks beneath the chat
+   ========================================================================== */
+@media (max-width: 900px) {
+  .designer-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+  .chat-pane { height: 68vh; }
+  .spec-pane { order: 2; max-height: none; }
+  .msg { max-width: 90%; }
+}
+
+@media (max-width: 640px) {
+  .designer-layout { padding: 0 12px; margin: 14px auto; gap: 14px; }
+  .chat-actions .btn { flex: 1 1 auto; }
 }

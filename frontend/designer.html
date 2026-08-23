@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>עיצוב עוגה — אושרת קונדיטוריה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/designer.css" />
 </head>
@@ -20,33 +23,46 @@
   </header>
 
   <main class="designer-layout">
-    <section class="chat-pane">
-      <div class="chat-messages" id="chat-messages"></div>
+    <section class="chat-pane" aria-label="שיחה עם מעצבת ה-AI">
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+
       <div class="chat-actions">
         <button class="btn btn-secondary btn-small" id="btn-generate" disabled>🖼️ צרו הדמיה</button>
         <button class="btn btn-secondary btn-small" id="btn-price" disabled>💰 קבלו מחיר</button>
         <button class="btn btn-primary btn-small" id="btn-order" disabled>📦 המשיכו להזמנה</button>
-        <button class="btn btn-secondary btn-small" id="btn-new">🔄 עיצוב חדש</button>
+        <button class="btn btn-ghost btn-small" id="btn-new">🔄 עיצוב חדש</button>
       </div>
+
       <div class="chat-input-row">
-        <input type="text" id="chat-input" placeholder="תארו את העוגה שאתם חולמים עליה…" maxlength="2000" />
+        <label class="sr-only" for="chat-input">תיאור העוגה</label>
+        <input type="text" id="chat-input" placeholder="תארו את העוגה שאתם חולמים עליה…" maxlength="2000" autocomplete="off" />
         <button class="btn btn-primary" id="btn-send">שליחה</button>
       </div>
     </section>
 
-    <aside class="spec-pane">
+    <aside class="spec-pane" aria-label="מפרט העוגה">
       <h2>העוגה שלך</h2>
       <ul class="spec-list" id="spec-list"></ul>
+
       <div class="price-box" id="price-box" hidden>
         <div class="amount" id="price-amount"></div>
         <div class="note">מחיר סופי</div>
+        <div class="vat">כולל מע״מ</div>
       </div>
+
       <div class="versions" id="versions-section" hidden>
         <h3>גרסאות</h3>
         <div class="version-strip" id="version-strip"></div>
       </div>
     </aside>
   </main>
+
+  <style>
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+  </style>
 
   <script src="js/api.js"></script>
   <script src="js/chat.js"></script>

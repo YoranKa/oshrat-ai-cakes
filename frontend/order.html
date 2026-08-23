@@ -4,14 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>סיכום הזמנה — אושרת קונדיטוריה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
   <style>
-    .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
-    .order-grid img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
-    .summary-list { list-style: none; margin-top: 10px; }
-    .summary-list li { padding: 7px 0; border-bottom: 1px dashed #f0dcea; display: flex; justify-content: space-between; }
-    .summary-list .label { color: var(--text-light); }
-    .final-price { font-size: 1.8rem; color: var(--pink-dark); font-weight: 700; text-align: center; margin: 18px 0; }
+    .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; align-items: start; }
+    .order-grid img#order-image {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+    .summary-list { list-style: none; margin-top: 16px; }
+    .summary-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--hairline-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+    .summary-list li:last-child { border-bottom: none; }
+    .summary-list .label { color: var(--text-light); flex-shrink: 0; }
+    .final-price {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      text-align: center;
+      margin: 20px 0 2px;
+    }
+    .final-price-note { text-align: center; font-size: 0.85rem; color: var(--text-light); }
     @media (max-width: 720px) { .order-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -27,43 +51,59 @@
     </div>
   </header>
 
-  <section class="section">
-    <div class="container">
-      <h2>סיכום ההזמנה שלך</h2>
-      <div class="order-grid">
-        <div>
-          <img id="order-image" alt="העוגה שלך" />
-          <div class="final-price" id="order-price"></div>
-          <ul class="summary-list" id="order-summary"></ul>
-        </div>
-        <div class="card">
-          <h3 style="color:var(--pink-dark); margin-bottom:16px;">הפרטים שלך</h3>
-          <form id="order-form">
-            <div class="form-group">
-              <label for="customer-name">שם מלא</label>
-              <input type="text" id="customer-name" required minlength="2" />
-            </div>
-            <div class="form-group">
-              <label for="customer-phone">טלפון</label>
-              <input type="tel" id="customer-phone" required pattern="^\+?[0-9\-\s]{7,15}$" />
-            </div>
-            <div class="form-group">
-              <label for="customer-email">אימייל</label>
-              <input type="email" id="customer-email" required />
-            </div>
-            <div class="form-group">
-              <label for="requested-date">תאריך מבוקש</label>
-              <input type="date" id="requested-date" required />
-            </div>
-            <button type="submit" class="btn btn-primary" id="btn-submit" style="width:100%;">
-              📦 שלחו הזמנה לאושרת
-            </button>
-            <div class="error-message" id="order-error"></div>
-          </form>
+  <main>
+    <section class="section">
+      <div class="container">
+        <ol class="stepper" aria-label="שלבי ההזמנה">
+          <li class="stp done"><span class="bullet" aria-hidden="true">✓</span>עיצוב</li>
+          <li class="stp active"><span class="bullet" aria-hidden="true">2</span>פרטים</li>
+          <li class="stp"><span class="bullet" aria-hidden="true">3</span>אישור</li>
+        </ol>
+
+        <h2>סיכום ההזמנה שלך</h2>
+
+        <div class="order-grid">
+          <div>
+            <img id="order-image" alt="הדמיית העוגה שעיצבתם" />
+            <div class="final-price" id="order-price"></div>
+            <div class="final-price-note">מחיר סופי · כולל מע״מ</div>
+            <ul class="summary-list" id="order-summary"></ul>
+            <div class="note-card">המחיר סופי ואינו משתנה לאחר אישור אושרת.</div>
+          </div>
+
+          <div class="card">
+            <h3>הפרטים שלך</h3>
+            <form id="order-form">
+              <div class="form-group">
+                <label for="customer-name">שם מלא</label>
+                <input type="text" id="customer-name" required minlength="2" autocomplete="name" placeholder="ישראלה ישראלי" />
+              </div>
+              <div class="form-group">
+                <label for="customer-phone">טלפון</label>
+                <input type="tel" id="customer-phone" required pattern="^\+?[0-9\-\s]{7,15}$" autocomplete="tel" placeholder="050-0000000" />
+              </div>
+              <div class="form-group">
+                <label for="customer-email">אימייל</label>
+                <input type="email" id="customer-email" required autocomplete="email" placeholder="you@example.com" />
+                <div class="field-hint">לכאן יישלח אישור ההזמנה מאושרת.</div>
+              </div>
+              <div class="form-group">
+                <label for="requested-date">תאריך מבוקש</label>
+                <input type="date" id="requested-date" required />
+              </div>
+              <button type="submit" class="btn btn-primary" id="btn-submit" style="width:100%;">
+                📦 שלחו הזמנה לאושרת
+              </button>
+              <div class="field-hint" style="text-align:center; margin-top:10px;">
+                לא נגבה תשלום עכשיו — אושרת תאשר ותחזור אליכם במייל.
+              </div>
+              <div class="error-message" id="order-error" role="alert"></div>
+            </form>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="container">אושרת קונדיטוריה © 2026</div>

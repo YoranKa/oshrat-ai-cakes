@@ -8,7 +8,12 @@ async function renderGallery(containerId, limit) {
     const items = limit ? data.items.slice(0, limit) : data.items;
 
     if (items.length === 0) {
-      container.innerHTML = '<p style="text-align:center;color:var(--text-light)">הגלריה בדרך אלינו…</p>';
+      container.innerHTML = `
+        <div class="empty-state">
+          <span class="emoji" aria-hidden="true">🎂</span>
+          <p>הגלריה בדרך אלינו — העוגות הראשונות יופיעו כאן בקרוב.</p>
+          <p style="margin-top:18px;"><a class="btn btn-primary" href="designer.html">🎨 עצבו עוגה משלכם</a></p>
+        </div>`;
       return;
     }
 
@@ -36,6 +41,10 @@ async function renderGallery(containerId, limit) {
       });
     });
   } catch (error) {
-    container.innerHTML = `<p style="text-align:center;color:var(--text-light)">לא ניתן לטעון את הגלריה כרגע (${error.message})</p>`;
+    container.innerHTML = `
+      <div class="empty-state">
+        <span class="emoji" aria-hidden="true">😕</span>
+        <p>לא ניתן לטעון את הגלריה כרגע (${error.message})</p>
+      </div>`;
   }
 }
