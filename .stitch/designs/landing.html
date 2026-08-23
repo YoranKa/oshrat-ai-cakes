@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" dir="rtl" lang="he"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>אושרת קונדיטוריה - עיצוב עוגות ב-AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600&amp;family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: "#e91e63",
+                            pressed: "#c2185b",
+                            tint: "#fce4ec"
+                        },
+                        surface: {
+                            base: "#fff8f0",
+                            raised: "#ffffff"
+                        },
+                        accent: {
+                            DEFAULT: "#c9a227"
+                        },
+                        text: {
+                            primary: "#3a2e39",
+                            muted: "#7a6b78"
+                        },
+                        border: {
+                            hairline: "#e3d5df"
+                        },
+                        status: {
+                            success: "#2e7d5b",
+                            warning: "#b8860b",
+                            danger: "#c0392b"
+                        }
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "14px",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        '8': '8px',
+                        '12': '12px',
+                        '16': '16px',
+                        '24': '24px',
+                        '32': '32px',
+                        '48': '48px',
+                        '64': '64px',
+                    },
+                    fontFamily: {
+                        headline: ["Rubik", "sans-serif"],
+                        display: ["Rubik", "sans-serif"],
+                        body: ["Noto Sans Hebrew", "sans-serif"],
+                        label: ["Rubik", "sans-serif"]
+                    },
+                    fontSize: {
+                        'caption': ['13.5px', '1.4'],
+                        'body': ['16px', '1.6'],
+                        'h3': ['19px', '1.3'],
+                        'h2': ['24px', '1.2'],
+                        'h1': ['32px', '1.1'],
+                        'display': ['40px', '1.1'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 18px rgba(58,46,57,0.10)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans Hebrew', sans-serif;
+            background-color: #fff8f0;
+            color: #3a2e39;
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline {
+            font-family: 'Rubik', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        .btn-hover {
+            transition: all 150ms ease-out;
+        }
+        .btn-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 24px rgba(58,46,57,0.15);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-primary-tint selection:text-primary-pressed">
+<!-- TopAppBar from JSON -->
+<header class="bg-[#fff8f0] dark:bg-[#fff8f0] docked full-width top-0 sticky z-50 border-b-[1.5px] border-[#e3d5df] shadow-[0_4px_18px_rgba(58,46,57,0.10)] transition-all duration-150 ease-out">
+<nav class="flex flex-row-reverse justify-between items-center w-full px-8 py-4 max-w-[1100px] mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-3">
+<span class="text-2xl font-headline font-bold text-[#e91e63] flex items-center gap-2">
+                     אושרת 
+                     <span class="text-accent text-xl">🎂</span> 
+                     קונדיטוריה
+                 </span>
+</div>
+<!-- Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8">
+<!-- Active Link: דף הבית -->
+<a class="text-[#e91e63] font-bold border-b-2 border-[#e91e63] pb-1 font-headline text-[19px]" href="#">דף הבית</a>
+<!-- Inactive Links -->
+<a class="text-[#3a2e39] hover:text-[#e91e63] transition-colors font-headline text-[19px] hover:bg-[#fce4ec] rounded-full px-3 py-1" href="#">עיצוב עוגה ב-AI</a>
+<a class="text-[#3a2e39] hover:text-[#e91e63] transition-colors font-headline text-[19px] hover:bg-[#fce4ec] rounded-full px-3 py-1" href="#">גלריה</a>
+<a class="text-[#3a2e39] hover:text-[#e91e63] transition-colors font-headline text-[19px] hover:bg-[#fce4ec] rounded-full px-3 py-1" href="#">המלצות</a>
+<a class="text-[#3a2e39] hover:text-[#e91e63] transition-colors font-headline text-[19px] hover:bg-[#fce4ec] rounded-full px-3 py-1" href="#">צור קשר</a>
+</div>
+<!-- Trailing Action -->
+<div class="hidden md:block">
+<a class="bg-primary text-white font-headline font-semibold px-6 py-2.5 rounded-full btn-hover inline-flex items-center gap-2" href="#">
+                    הזמנה אישית
+                </a>
+</div>
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-b from-primary-tint to-surface-base pt-24 pb-32">
+<div class="max-w-[1100px] mx-auto px-8 relative z-10 text-center flex flex-col items-center">
+<h1 class="text-display md:text-[56px] font-headline font-bold text-primary-pressed mb-6 max-w-3xl leading-tight">
+                    העוגה המושלמת שלך מתחילה בשיחה
+                </h1>
+<p class="text-h3 text-text-muted mb-12 max-w-2xl">
+                    מעצבים את עוגת החלומות שלכם בעזרת בינה מלאכותית — מתארים, רואים הדמיה, משנים, ומזמינים. אושרת אופה.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 items-center justify-center">
+<button class="bg-primary text-white font-headline font-semibold text-h3 px-8 py-4 rounded-full btn-hover inline-flex items-center gap-3">
+<span>🎨</span>
+                        עצבו את העוגה שלכם
+                    </button>
+</div>
+<!-- Trust Row -->
+<div class="mt-16 pt-8 border-t-[1.5px] border-accent/30 inline-flex items-center gap-4 text-text-muted font-body text-caption">
+<span class="material-symbols-outlined text-accent" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+                    מעל 200 עוגות מותאמות אישית
+                    <span class="text-border-hairline">•</span>
+                    משלוח בכל המרכז
+                </div>
+</div>
+<!-- Decorative background elements -->
+<div class="absolute top-10 left-10 w-32 h-32 bg-white/40 rounded-full blur-2xl"></div>
+<div class="absolute bottom-10 right-10 w-48 h-48 bg-primary-tint/60 rounded-full blur-3xl"></div>
+</section>
+<!-- How it Works Section -->
+<section class="py-24 bg-surface-base relative">
+<div class="max-w-[1100px] mx-auto px-8">
+<div class="text-center mb-16">
+<h2 class="text-h1 font-headline font-bold text-text-primary">איך זה עובד?</h2>
+</div>
+<div class="relative">
+<!-- Dashed connector line -->
+<div class="hidden md:block absolute top-1/2 left-0 right-0 h-[1.5px] border-t-[1.5px] border-dashed border-accent/50 -translate-y-1/2 z-0"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+<!-- Step 1 -->
+<div class="bg-surface-raised rounded-lg p-8 shadow-soft border border-border-hairline flex flex-col items-center text-center transition-transform hover:-translate-y-1 duration-150 ease-out">
+<div class="w-16 h-16 rounded-full bg-primary-tint flex items-center justify-center text-3xl mb-6">💬</div>
+<h3 class="text-h3 font-headline font-semibold text-primary-pressed mb-3">מתארים</h3>
+<p class="text-body text-text-muted">ספרו לנו על הטעמים והעיצוב שאתם אוהבים.</p>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-raised rounded-lg p-8 shadow-soft border border-border-hairline flex flex-col items-center text-center transition-transform hover:-translate-y-1 duration-150 ease-out">
+<div class="w-16 h-16 rounded-full bg-primary-tint flex items-center justify-center text-3xl mb-6">🖼️</div>
+<h3 class="text-h3 font-headline font-semibold text-primary-pressed mb-3">רואים</h3>
+<p class="text-body text-text-muted">הבינה המלאכותית שלנו תייצר לכם הדמיה מדויקת.</p>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-raised rounded-lg p-8 shadow-soft border border-border-hairline flex flex-col items-center text-center transition-transform hover:-translate-y-1 duration-150 ease-out">
+<div class="w-16 h-16 rounded-full bg-primary-tint flex items-center justify-center text-3xl mb-6">✏️</div>
+<h3 class="text-h3 font-headline font-semibold text-primary-pressed mb-3">משנים</h3>
+<p class="text-body text-text-muted">דייקו את הפרטים הקטנים עד שהעוגה מושלמת.</p>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-raised rounded-lg p-8 shadow-soft border border-border-hairline flex flex-col items-center text-center transition-transform hover:-translate-y-1 duration-150 ease-out">
+<div class="w-16 h-16 rounded-full bg-primary-tint flex items-center justify-center text-3xl mb-6">📦</div>
+<h3 class="text-h3 font-headline font-semibold text-primary-pressed mb-3">מזמינים</h3>
+<p class="text-body text-text-muted">אנחנו נאפה ונשלח אליכם את יצירת המופת.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Peek Section -->
+<section class="py-24 bg-surface-raised">
+<div class="max-w-[1100px] mx-auto px-8">
+<div class="text-center mb-16">
+<h2 class="text-h1 font-headline font-bold text-text-primary">הצצה לגלריה</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+<!-- Cake Card 1 -->
+<div class="bg-surface-base rounded-lg shadow-soft overflow-hidden border border-border-hairline group cursor-pointer transition-transform hover:-translate-y-1 duration-150 ease-out">
+<div class="aspect-square relative overflow-hidden bg-primary-tint/30">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A beautifully crafted artisanal tiered cake with smooth pale pink frosting, decorated with delicate edible gold leaf accents and fresh soft-toned roses. The cake sits on a minimalist cream-colored ceramic stand in a bright, natural-light studio setting. High quality food photography, appetizing, elegant, light and airy aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMnhvjSfjyt1je3puCK6YgOt4yqZvkzbG5DMdpR_EgnQ6BuvTrh3wRXSpPYb-A0CfVGO1XR3OPcovzAvyUMpV08lqc7JNcq5TNEPpUzLR2G4qwZWDcbIq-A-1Tlz6ocZY5-Jeyhy00OVPLQPQOk6QOADn4o1yyp6sgBiFPY-5PExCBsPsgFOQZieq5jQWHaFus3mlNb1U3fv_QV4ay_YqwQ9Lvnb_KeYhKSwnuFIP3ovQbA9GTpeSNSml3bOjNnOEGPlrCrawQw4k"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-h3 font-headline font-semibold text-primary-pressed">עוגת ורדים וזהב</h4>
+<span class="bg-primary-tint text-primary-pressed font-headline font-medium text-caption px-3 py-1 rounded-full">מ-350 ₪</span>
+</div>
+<p class="text-body text-text-muted truncate">עוגת וניל שקדים עם קרם פטל ונגיעות זהב אכיל</p>
+</div>
+</div>
+<!-- Cake Card 2 -->
+<div class="bg-surface-base rounded-lg shadow-soft overflow-hidden border border-border-hairline group cursor-pointer transition-transform hover:-translate-y-1 duration-150 ease-out">
+<div class="aspect-square relative overflow-hidden bg-primary-tint/30">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern geometric birthday cake with sharp edges, frosted in creamy off-white buttercream. It features an abstract cascading design using subtle blush pink and gold macarons, perfectly piped meringues, and small gold metallic spheres. Photographed against a soft cream background with warm, diffused lighting. Luxurious and modern pastry design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5RK2eslTSNesgL2mT0Ak-hJbZeYuuZoWJftWaaDBHPupxoGq_qlaGd37TzwTefnbQiKyTjwa9sDackYsuK4oB7yV0ZlG1upk7kRV9bVS_RMmwVrNV1GJx62RIcyn0POi7t6jSP855bsaO8mfa2b-AvTGJO3NI8ScY7NzRDccCAiePM3HZI2jjdM8M1nPQ0psue0DQryQ-VrocJemmHECcntHCUl7Z_rWqz6JgACAHho54fG3OIaYgYsUBsoPzIInqiJrA-f8qjVw"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-h3 font-headline font-semibold text-primary-pressed">גיאומטריה מתוקה</h4>
+<span class="bg-primary-tint text-primary-pressed font-headline font-medium text-caption px-3 py-1 rounded-full">מ-420 ₪</span>
+</div>
+<p class="text-body text-text-muted truncate">שוקולד מריר, קרמו פרלינה ועיטורי מקרון</p>
+</div>
+</div>
+<!-- Cake Card 3 -->
+<div class="bg-surface-base rounded-lg shadow-soft overflow-hidden border border-border-hairline group cursor-pointer transition-transform hover:-translate-y-1 duration-150 ease-out">
+<div class="aspect-square relative overflow-hidden bg-primary-tint/30">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An enchanting forest-themed botanical cake with smooth pastel sage and cream buttercream. Decorated with incredibly realistic edible sugar flowers, delicate piped vines, and tiny edible pearls. The cake is displayed on a rustic wooden board with a soft, warm cream background. Whimsical, artisanal, detailed culinary art." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI8x0OUMp74Drf0A1E3EQ_z1ATzJS4y--9yjdxxYTl9QCWuBKHVI77Q4add0fZdeljYx54OVy6BlylD3g_T7yu2teW-3bWeOPOSsh0mzsjn-qUA9NgI1gIuqOpWceCCk1dPE7s1kJS6glgWy8rLTudQGDHn1QmX-sXR_SGUgT-KDtv3cKisPHGmoYGHNj7w3qU9jr8GphSYwgea4rjiIPkztE-VWyBa-elHMI6Lxg7AJS8DeYLYN0lc0ykNzYoJyko7C39XQD2u7o"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-h3 font-headline font-semibold text-primary-pressed">חלום בוטני</h4>
+<span class="bg-primary-tint text-primary-pressed font-headline font-medium text-caption px-3 py-1 rounded-full">מ-380 ₪</span>
+</div>
+<p class="text-body text-text-muted truncate">עוגת לימון אוכמניות בעיצוב פרחוני עדין</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+<button class="bg-primary text-white font-headline font-semibold px-8 py-3 rounded-full btn-hover">
+                        התחילו לעצב עכשיו
+                    </button>
+<button class="bg-white text-primary border-2 border-primary font-headline font-semibold px-8 py-3 rounded-full btn-hover">
+                        לכל הגלריה
+                    </button>
+</div>
+</div>
+</section>
+<!-- Testimonial Section -->
+<section class="py-20 bg-surface-base border-y-[1.5px] border-border-hairline">
+<div class="max-w-[800px] mx-auto px-8 text-center">
+<span class="material-symbols-outlined text-4xl text-primary-tint mb-6" data-icon="format_quote">format_quote</span>
+<blockquote class="text-h2 font-headline italic text-text-primary mb-8 leading-relaxed">
+                    "התהליך היה פשוט קסום. תיארתי לאושרת בדיוק מה הילדה אוהבת, ראינו את ההדמיה ביחד, והעוגה שקיבלנו הייתה אפילו יותר יפה מבמחשב, וטעימה ברמות שאי אפשר לתאר!"
+                </blockquote>
+<div class="font-headline font-semibold text-accent text-h3">
+                    — מיכל י., תל אביב
+                </div>
+</div>
+</section>
+</main>
+<!-- Footer from JSON -->
+<footer class="bg-[#fff8f0] border-t-[1.5px] border-[#c9a227] opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex flex-col items-center gap-6 py-12 w-full max-w-[1100px] mx-auto text-center px-8">
+<div class="text-xl font-headline font-semibold text-[#e91e63] flex items-center gap-2">
+                אושרת <span class="text-accent">🎂</span> קונדיטוריה
+            </div>
+<p class="text-[#7a6b78] font-body text-[14px] leading-relaxed">
+                © 2026 אושרת קונדיטוריה — עוגות בהזמנה אישית. כל הזכויות שמורות.
+            </p>
+<div class="flex gap-6 mt-2">
+<a class="text-[#7a6b78] hover:text-[#e91e63] transition-colors font-body text-[14px] leading-relaxed" href="#">מדיניות פרטיות</a>
+<a class="text-[#7a6b78] hover:text-[#e91e63] transition-colors font-body text-[14px] leading-relaxed" href="#">תנאי שימוש</a>
+<a class="text-[#7a6b78] hover:text-[#e91e63] transition-colors font-body text-[14px] leading-relaxed" href="#">שאלות נפוצות</a>
+<a class="text-[#7a6b78] hover:text-[#e91e63] transition-colors font-body text-[14px] leading-relaxed" href="#">משלוחים</a>
+</div>
+<div class="flex gap-4 mt-4">
+<a aria-label="Phone" class="w-10 h-10 rounded-full bg-primary-tint text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</a>
+<a aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-primary-tint text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</a>
+<a aria-label="Instagram" class="w-10 h-10 rounded-full bg-primary-tint text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+</a>
+</div>
+</div>
+</footer>
+</body></html>

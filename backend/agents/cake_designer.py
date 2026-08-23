@@ -4,6 +4,7 @@ from pathlib import Path
 
 from schemas.cake import (
     CakeSpecification,
+    describe_rejections,
     merge_specification,
     missing_fields,
     ready_for_image,
@@ -38,6 +39,11 @@ def build_messages(history: list[dict], current_spec: CakeSpecification, user_me
     return messages
 
 
+def detect_language(text: str) -> str:
+    """Hebrew if the message contains any Hebrew letter, otherwise English."""
+    return "he" if any("֐" <= character <= "׿" for character in text) else "en"
+
+
 def run_turn(
     history: list[dict],
     current_spec: CakeSpecification,
@@ -54,11 +60,22 @@ def run_turn(
         schema=DesignerResponse,
     )
 
-    updated_spec = merge_specification(current_spec, response.cake_updates.model_dump())
+    updated_spec, refused = merge_specification(
+        current_spec, response.cake_updates.model_dump()
+    )
+
+    # A refused value never reaches the specification, so the customer has to be
+    # told explicitly — otherwise the number just silently vanishes from the panel.
+    if refused:
+        notice = describe_rejections(refused, detect_language(user_message))
+        response = response.model_copy(
+            update={"message": f"{response.message}\n\n{notice}"}
+        )
 
     flags = {
         "missing_fields": missing_fields(updated_spec),
         "ready_for_image": ready_for_image(updated_spec),
         "ready_for_pricing": ready_for_pricing(updated_spec),
+        "refused_values": refused,
     }
     return response, updated_spec, flags

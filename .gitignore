@@ -18,3 +18,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Supabase CLI local state
+supabase/.temp/
+
+# Generated test report (rebuild with backend/tests/build_report.py)
+e2e-report.html
