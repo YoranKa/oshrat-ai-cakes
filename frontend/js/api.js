@@ -1,9 +1,18 @@
 // API client — the single place that knows the backend address. No secrets here.
+// Railway assigns each service an independent random suffix, so the backend host
+// cannot be derived from the frontend host — the pairs are mapped explicitly.
+const RAILWAY_BACKENDS = {
+  'frontend-production-ec89.up.railway.app': 'https://backend-production-f4a0.up.railway.app',
+  'frontend-staging-5b8d.up.railway.app': 'https://backend-staging-b995.up.railway.app',
+};
+
 const API_BASE = (() => {
   const host = window.location.hostname;
   if (host === 'localhost' || host === '127.0.0.1') return 'http://localhost:5000';
-  // Railway: frontend and backend share the naming convention below. Adjust after deploy.
-  return window.OSHRAT_API_BASE || 'https://oshrat-api-dev.up.railway.app';
+  if (window.OSHRAT_API_BASE) return window.OSHRAT_API_BASE;
+  // An unknown host falls back to same-origin, which fails visibly on the first
+  // request rather than silently talking to somebody else's backend.
+  return RAILWAY_BACKENDS[host] || '';
 })();
 
 async function apiRequest(path, { method = 'GET', body, token } = {}) {
