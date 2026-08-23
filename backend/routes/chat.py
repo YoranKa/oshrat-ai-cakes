@@ -51,6 +51,7 @@ def chat():
                 "missing_fields": flags["missing_fields"],
                 "ready_for_image": flags["ready_for_image"],
                 "ready_for_pricing": flags["ready_for_pricing"],
+                "refused_values": flags["refused_values"],
                 "french_word": response.french_word.model_dump(),
             }
         )

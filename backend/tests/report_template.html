@@ -1,0 +1,326 @@
+<meta charset="utf-8">
+<title>דוח בדיקות E2E — אושרת קונדיטוריה</title>
+<style>
+:root {
+  --ground: #FDF8F5;
+  --surface: #FFFFFF;
+  --surface-2: #FAF1EE;
+  --ink: #241A1E;
+  --ink-soft: #705C64;
+  --rule: #EBDCE1;
+  --rule-strong: #DCC7CF;
+  --brand: #C9295E;
+  --brand-soft: #F7E4EB;
+  --pass: #2F7A57;
+  --pass-bg: #E7F2EC;
+  --fail: #B02A22;
+  --fail-bg: #FBE9E6;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #15100F;
+    --surface: #1E1719;
+    --surface-2: #261D20;
+    --ink: #F2E8EA;
+    --ink-soft: #A8949A;
+    --rule: #352A2E;
+    --rule-strong: #4A3A40;
+    --brand: #F26B95;
+    --brand-soft: #3A2029;
+    --pass: #6FD3A2;
+    --pass-bg: #172C23;
+    --fail: #F08279;
+    --fail-bg: #33191A;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #15100F;
+  --surface: #1E1719;
+  --surface-2: #261D20;
+  --ink: #F2E8EA;
+  --ink-soft: #A8949A;
+  --rule: #352A2E;
+  --rule-strong: #4A3A40;
+  --brand: #F26B95;
+  --brand-soft: #3A2029;
+  --pass: #6FD3A2;
+  --pass-bg: #172C23;
+  --fail: #F08279;
+  --fail-bg: #33191A;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  direction: rtl;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+code, pre, .num, .mono { font-family: var(--mono); }
+code {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.08em 0.34em;
+  font-size: 0.86em;
+}
+pre {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 0;
+  line-height: 1.55;
+}
+pre code { background: none; border: 0; padding: 0; font-size: 0.85em; }
+
+/* ---------------------------------------------------------------- masthead */
+
+.masthead { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+  font-weight: 600;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 44px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.standfirst {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  font-size: 17px;
+}
+
+/* ------------------------------------------------------------------- tiles */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tile .num {
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.tile .lbl { font-size: 13px; color: var(--ink-soft); }
+.tile.ok .num { color: var(--pass); }
+.tile.bad .num { color: var(--fail); }
+
+/* ------------------------------------------------------------------ blocks */
+
+section { display: flex; flex-direction: column; gap: 18px; }
+h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--rule-strong);
+}
+h3 { margin: 0; font-size: 17px; }
+p { margin: 0; }
+
+.finding {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--fail);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.finding .test-name {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+  direction: ltr;
+  text-align: right;
+}
+.finding p { color: var(--ink); }
+.rootcause {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rootcause .fix { color: var(--brand); font-weight: 600; }
+
+/* ------------------------------------------------------------------ tables */
+
+.group { display: flex; flex-direction: column; gap: 0; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 10px 10px 0 0;
+}
+.group-head h3 { font-size: 16px; }
+.group-head .desc { color: var(--ink-soft); font-size: 13px; }
+.group-head .tally {
+  margin-inline-start: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 10px 10px; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { text-align: right; padding: 10px 16px; border-top: 1px solid var(--rule); vertical-align: top; }
+thead th {
+  border-top: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 600;
+  white-space: nowrap;
+}
+td.status { width: 1%; white-space: nowrap; }
+td.name { font-family: var(--mono); font-size: 13.5px; direction: ltr; text-align: right; min-width: 22ch; }
+td.detail {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-family: var(--mono);
+  direction: ltr;
+  text-align: right;
+  word-break: break-word;
+}
+tr.is-fail { background: var(--fail-bg); }
+tr.is-fail td.name { color: var(--fail); }
+
+.pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.pill.pass { background: var(--pass-bg); color: var(--pass); }
+.pill.fail { background: var(--fail-bg); color: var(--fail); }
+
+/* ------------------------------------------------------------------- shots */
+
+.shot {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.shot img { width: 100%; max-width: 100%; display: block; border-bottom: 1px solid var(--rule); }
+.shot .cap { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.shot .cap h3 { font-size: 15px; }
+.shot .cap p { color: var(--ink-soft); font-size: 13.5px; }
+.shots { display: flex; flex-direction: column; gap: 20px; }
+
+/* ------------------------------------------------------------------ footer */
+
+.note {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 20px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.note strong { color: var(--ink); }
+ul { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">Oshrat AI Cake Designer · Phase 4</div>
+    <h1>דוח בדיקות E2E — האפליקציה והסוכן</h1>
+    <p class="standfirst">
+      {{TOTAL}} בדיקות מול השרת החי, בלי mocks — כל תור שיחה הוא קריאה אמיתית ל-gpt-4o.
+      בנוסף, מעבר מלא על האפליקציה מצד המשתמש בדפדפן: שיחה, הדמיה, תמחור, הזמנה ואישור מנהל.
+    </p>
+  </header>
+
+  <div class="tiles">
+    <div class="tile ok"><span class="num">{{PASSED}}</span><span class="lbl">עברו</span></div>
+    <div class="tile bad"><span class="num">{{FAILED}}</span><span class="lbl">נכשלו</span></div>
+    <div class="tile"><span class="num">{{RATE}}%</span><span class="lbl">שיעור הצלחה</span></div>
+    <div class="tile"><span class="num">{{DURATION}}s</span><span class="lbl">זמן ריצה</span></div>
+  </div>
+
+  <section>
+    <h2>הבאג שנמצא — ותוקן</h2>
+    {{FAILURES}}
+    <div class="rootcause">
+      <h3>חסמי הסכימה היו קוד מת</h3>
+      {{ROOTCAUSE}}
+    </div>
+  </section>
+
+  <section>
+    <h2>מעבר בדפדפן — מצד המשתמש</h2>
+    <div class="shots">{{SHOTS}}</div>
+  </section>
+
+  <section>
+    <h2>כל הבדיקות</h2>
+    {{GROUPS}}
+  </section>
+
+  <section>
+    <h2>מה הבדיקות לא מכסות</h2>
+    <div class="note">
+      <ul>
+        <li><strong>מיילים</strong> — <code dir="ltr">EMAIL_API_KEY</code> לא מוגדר. אישור ההזמנה עבר, והמייל נרשם ללוג ודולג. הנתיב האמיתי של SendGrid לא נבדק.</li>
+        <li><strong>אין regression suite</strong> — הקובץ הזה הוא סקריפט, לא pytest, והוא עולה כסף בכל ריצה. <code dir="ltr">AI_MODE=mock</code> עדיין הפריט החסר כדי להריץ את זה ב-CI.</li>
+        <li><strong>תאריך בעבר</strong> נשמר במפרט. הבדיקה מתעדת את זה כהתנהגות, לא כתקינות — אף שכבה לא חוסמת הזמנה לתאריך שעבר.</li>
+        <li><strong>עומס ומקביליות</strong> לא נבדקו — כל התורים רצו סדרתית.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
